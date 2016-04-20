@@ -52,7 +52,11 @@ actions_dictionary = {
 
 # environment
 
+The environment.system script is responsible for spawning new subprocess threads and adding them in to the a list called services. Each plugin gets its own subprocess for example.
+
 # language
+
+NLTK is the basis of all the language parsing done with alan. Alan breaks all sentences down in to interrogative, declarative and imperative sentences. Imperative will pass off to actions, interrogative will start the wikipedia parser and the declarative sentences will eventually be tied to some small talk module. At this time NLTK is not used extensively other than pos tagging and will need to be used for more complex features.
 
 # learning
 
@@ -108,10 +112,16 @@ As seen, alan gets instructions and turns them into python code and passes them 
 
 # memory
 
+Alan's short and long term memory are managed here. The various scripts here are for remembering and forgetting things. Alan's long term memory is stored in a sqlite database called memories.sqlite . Short term memory is stored in system memory and is not persistent to disk.
+
 #plugins
 
 Plugins are third party applications that can be started and managed by alan. Plugins can be written in a number of programming languages and communicate with alan through stdin and stdout. Through stdout the plugin program can tell alan to speak input by adding ":speak:" to the output or get input from alan by added ":listen:" to the output. More commands will be added as alan is developed. 
 
 #relationships
 
+Not yet built. The purpose of this directory would be to manage relationships with users. My shopping list might be different with someone else's in my home and it is useful to have account management so that multiple users can use one alan.
+
 #senses
+
+Connection with the outside world. Speech_Recognition module if used for the ears and the eyes will be implemented eventually with opencv. The goal is to tie senses in to relationships so some kind of recognition can take place where alan recognizes users and can manage relationships automatically.
