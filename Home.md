@@ -56,11 +56,61 @@ actions_dictionary = {
 
 # learning
 
+Alan can learn how to do new tasks and save those tasks to be run at a later time. To teach alan a task say "learn how to" and the name of the task. The learning module parses english speech and turns it into python code.
+The following is an excerpt of teaching alan how to "wake me up".
+
+```
+>>> learn how to wake me up
+
+How do I wake me up
+
+>>> give me the time and say wake up and give me the time and say wake up and say here is the weather and find the weather in san jose california and play me some music
+
+Here is what I have:  give me the time and say wake up and give me the time and say wake up and  say here is the weather and find the weather in san jose california and play me some music
+Is this correct?
+
+>>> yes
+Is that all?
+
+>>> yes
+
+I'll try to do that now.
+import alan
+alan.speak(alan.think("give me the time"))
+alan.speak(" wake up")
+alan.speak(alan.think("give me the time"))
+alan.speak(" wake up")
+alan.speak(" here is the weather")
+alan.speak(alan.think("find the weather in san jose california"))
+alan.speak(alan.think("play me some music"))
+
+The time is 07:29 PM
+ wake up
+The time is 07:29 PM
+ wake up
+ here is the weather
+temperature | 79 °F  (wind chill: 79 °F)
+conditions | overcast
+relative humidity | 21%  (dew point: 36 °F)
+wind speed | 8.1 mph
+(41 minutes ago)between 59 °F and 83 °F
+clear (all day)
+Playing music from pandora
+
+Should I remember how to do this?
+
+>>> yes
+Learned to wake me up
+```
+
+As seen, alan gets instructions and turns them into python code and passes them through alan.speak or alan.think when applicable. Alan then executes the code that is generated and if it is successfully executed asks the user if they want him to remember. If the user answers yes then when the user says "wake me up" to alan in the future the code generated will be executed.
+
+
 # memory
 
 #plugins
 
-Plugins are third party applications that can be started and managed by alan. Plugins can be written in a number of programming languages and communicate with alan through stdin and stdout. Through stdout the plugin program can tell alan to speak input by adding ":speak:" to the output or get input from alan by added ":listen" to the output. More commands will be added as alan is developed. 
+Plugins are third party applications that can be started and managed by alan. Plugins can be written in a number of programming languages and communicate with alan through stdin and stdout. Through stdout the plugin program can tell alan to speak input by adding ":speak:" to the output or get input from alan by added ":listen:" to the output. More commands will be added as alan is developed. 
 
 #relationships
 
