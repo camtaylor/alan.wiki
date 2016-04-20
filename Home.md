@@ -56,7 +56,7 @@ actions_dictionary = {
 
 # learning
 
-Alan can learn how to do new tasks and save those tasks to be run at a later time. To teach alan a task say "learn how to" and the name of the task. The learning module parses english speech and turns it into python code.
+Alan can learn how to do new tasks and save those tasks to be run at a later time. To teach alan a task say "learn how to" or "learn how to respond to" and the name of the task or key phrase. The learning module parses english speech and turns it into python code.
 The following is an excerpt of teaching alan how to "wake me up".
 
 ```
