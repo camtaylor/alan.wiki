@@ -118,6 +118,69 @@ Alan's short and long term memory are managed here. The various scripts here are
 
 Plugins are third party applications that can be started and managed by alan. Plugins can be written in a number of programming languages and communicate with alan through stdin and stdout. Through stdout the plugin program can tell alan to speak input by adding ":speak:" to the output or get input from alan by added ":listen:" to the output. More commands will be added as alan is developed. 
 
+The following are a few examples of plugins:
+
+Filepath: alan/plugins/echo/echo.sh
+
+```shell
+#!/usr/bin/env bash
+echo ":speak:This is an dummy example of a bash plugin"
+echo ":speak:This is a example of both speak and listen. Type something and I will echo it back"
+echo ":listen:"
+read alan
+echo ":speak: you wrote $alan"
+
+```
+
+
+
+Filepath: alan/plugins/fibonacci/fibonacci.cpp
+
+```c++
+#include<iostream>
+
+using namespace std;
+
+int main()
+{
+   int n, c, first = 0, second = 1, next;
+
+   cout << ":speak:Enter the number of terms of Fibonacci series you want" << endl;
+   cout << ":listen:" << endl;
+   cin >> n;
+
+   cout << ":speak:First " << n << " terms of Fibonacci series are :- " << endl;
+
+   for ( c = 0 ; c < n ; c++ )
+   {
+      if ( c <= 1 )
+         next = c;
+      else
+      {
+         next = first + second;
+         first = second;
+         second = next;
+      }
+      cout << ":speak:" << next << endl;
+   }
+
+   return 0;
+}
+```
+
+
+
+Filepath: alan/plugins/time/time.rb
+
+```ruby
+#!/usr/bin/ruby -w
+
+puts ":speak:The current time is " + Time.now.strftime("%I:%M %p")
+```
+
+Alan is calls the code from the os and communicates through piping so as stated before and shown in these examples plugins can be written in a variety of languages.
+
+
 #relationships
 
 Not yet built. The purpose of this directory would be to manage relationships with users. My shopping list might be different with someone else's in my home and it is useful to have account management so that multiple users can use one alan.
