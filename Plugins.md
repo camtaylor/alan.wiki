@@ -1,4 +1,4 @@
-Currently supported languages to write alan plugins are as follows:
+Currently supported languages to write alan plugins
 
 ***
 * Python
@@ -8,3 +8,4 @@ Currently supported languages to write alan plugins are as follows:
 * C++
 * Java
 * AppleScript
+***
