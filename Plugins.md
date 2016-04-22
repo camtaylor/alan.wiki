@@ -47,11 +47,14 @@ Your program should print this before you try and read from stdin if you want al
 
 Here is an example of how to use :speak: and :listen: in bash from the roku plugin
 
-```
+```bash
 echo "The roku ip is " $ROKU_IP
 echo ":speak: Successfully connected to your Roku"
 echo ":listen:"
 read CONTROLLER
 ```
+In the first line, the roku ip address is printed to the console but is not spoken by alan becase the :speak: command is not present. The next line "Successfully connected... " is spoken by alan because :speak: is present in the command. The third line demonstrates the use of :listen: which tells alan it needs to provide input from the user. As seen existing programs can easily be used with alan as long as lines that you want alan to speak include the :speak: command.
+
+### keyphrase.list
 
 
