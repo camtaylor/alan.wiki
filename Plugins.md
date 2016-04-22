@@ -71,3 +71,8 @@ return home/1e-10/
 go up/1e-10/
 exit/1e-5/
 ```
+Let's take a look at line one. "down" is the keyphrase and the /1e-1/ is the threshold for a match. /1e-1/ is a low threshold and /1e-2/ is a 1 step higher and so on. Therefore /1e-1/ will be an easier match than /1e-2/. The command "return home" has the highest threshold at /1e-10/. If PS(PocketSphinx) matches one of these phrases it will send that phrase to your plugin. You should play around with the threshold values because sometimes some phrases are matched more often than others. 
+
+Also, as an aside a short word like up will get a lot of false positives so try and append another word to them to limit the unwanted matches.
+
+One more thing do not add a blank keyphrase.list.** If you are not using keyphrases the file should not exists in your plugin directory**.
