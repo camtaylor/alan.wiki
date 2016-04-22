@@ -21,15 +21,9 @@ Your plugin should have a directory that contains the main program of your plugi
 
 ```
 alan
-
  |    
-
  +-- plugins
-
-
  |  +-- roku
-
  |          +--keyphrase.list
-
  |          +--roku.sh
 ```
