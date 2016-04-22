@@ -75,4 +75,4 @@ Let's take a look at line one. "down" is the keyphrase and the /1e-1/ is the thr
 
 Also, as an aside a short word like up will get a lot of false positives so try and append another word to them to limit the unwanted matches.
 
-One more thing do not add a blank keyphrase.list. **If you are not using keyphrases the file should not exists in your plugin directory**.
+One more thing do not add a blank keyphrase.list. **If you are not using keyphrases the file should not exist in your plugin directory**.
