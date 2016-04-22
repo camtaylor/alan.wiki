@@ -19,6 +19,7 @@ Alan plugins should be programs that can be executed at the terminal independent
 
 Your plugin should have a directory that contains the main program of your plugin. This directory will be inserted into the plugins directory in alan. In the roku example (below), roku.sh is the main program and keyphrase.list is a special file we will talk about in a bit.
 
+```
 alan
 
  |    
@@ -31,3 +32,4 @@ alan
  |          +--keyphrase.list
 
  |          +--roku.sh
+```
