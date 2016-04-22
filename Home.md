@@ -2,7 +2,7 @@
 
 Born: 02/18/16
 
-A smart chat bot and soon to be ai assistant written in python. The goal is to create a solid language processing unit at the core and allow users to hack alan and add "actions" for alan to complete based on verbs. 
+A smart chat bot and ai assistant written in python. The goal is to create a solid language processing unit at the core and allow users to hack alan and add "actions" for alan to complete based on verbs. 
 
 
 # actions
