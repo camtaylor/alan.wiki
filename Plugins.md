@@ -34,6 +34,7 @@ Your plugin program can communicate with alan through stdin and stdout. Simply u
 
 The following are the current commands used to interface with alan.
 
+```
 :speak: 
 
 Alan will speak the line when he encounters this command.
@@ -41,3 +42,4 @@ Alan will speak the line when he encounters this command.
 :listen:
 
 Alan will start the listen() function to receive input from the user. Your program should print this before you try and read from stdin if you want alan to get the users input.
+```
