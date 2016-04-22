@@ -58,3 +58,16 @@ In the first line, the roku ip address is printed to the console but is not spok
 ### keyphrase.list
 
 This file was mentioned earlier as it is one of the two files in the roku directory along with roku.sh which is the bash script. The first thing to make clear is that **your plugin does not have to have a keyphrase.list** this is very important. You only need a keyphrase.list if your plugin needs quick commands that are very simple. The commands should really be 3 words max.In the case of the roku, we want to say left and for the roku to move quickly to the left or right and we don't want to wait for the lag of the network. If you insert a keyphrase.list CMU pocketsphinx will be used instead of making a request to google's servers when alan is listening. CMU pocketsphinx is fast as it is run locally but it is not very accurate and cannot parse full sentences very well.
+
+The following is the keyphrase.list in the roku plugin.
+
+```
+down/1e-1/
+left/1e-2/
+right/1e-2/
+play/1e-2/
+select/1e-2/
+return home/1e-10/
+go up/1e-10/
+exit/1e-5/
+```
