@@ -27,3 +27,17 @@ alan
             +--keyphrase.list
             +--roku.sh
 ```
+
+### Communicating With Alan
+
+Your plugin program can communicate with alan through stdin and stdout. Simply use your language's methods of reading and writing to stdin and stdout and you are set. For example, in python that could be the "print" statement for stdout and the "raw_input()" statement for stdin. You can embed commands in your stdout/print statements to instruct alan to do something. 
+
+The following are the current commands used to interface with alan.
+
+:speak: 
+
+Alan will speak the line when he encounters this command.
+
+:listen:
+
+Alan will start the listen() function to receive input from the user. Your program should print this before you try and read from stdin if you want alan to get the users input.
