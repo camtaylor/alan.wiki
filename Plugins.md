@@ -76,3 +76,49 @@ Let's take a look at line one. "down" is the keyphrase and the /1e-1/ is the thr
 Also, as an aside a short word like up will get a lot of false positives so try and append another word to them to limit the unwanted matches.
 
 One more thing do not add a blank keyphrase.list. **If you are not using keyphrases the file should not exist in your plugin directory**.
+
+### roku.sh source code
+
+I'm not going to walk through what the code does but you can observe how it reads input and can be run on its own without alan. Alan is about convenience! It will not dramatically change the functionality of your code.
+```bash
+#!/usr/bin/env bash
+
+# This is a plugin for controlling a roku device from alan.
+
+
+# List ip addresses on local network
+IP_LIST=$(arp -a | tail -r | grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}')
+# tail -r only works on bsd. replace with tac for gnu
+if [[ -z $IP_LIST ]]; then
+IP_LIST=$(arp -a | tac | grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}')
+fi
+echo ":speak:Finding and connecting to your Roku."
+# Walk IP addresses and check port 8060
+for IP in $IP_LIST; do
+  echo $IP
+  # Check if the port is open to identify roku.
+  STATUS=$(nc -v -z $IP 8060 &> /dev/null && echo "Online" || echo "Offline")
+  if [ "$STATUS" == "Online" ]; then
+        ROKU_IP=$IP
+        break
+  fi
+done
+# Check if ROKU_IP has been found.
+if [[ $ROKU_IP ]] ; then
+  echo "The roku ip is " $ROKU_IP
+  echo ":speak: Successfully connected to your Roku"
+  echo ":listen:"
+  read CONTROLLER
+  while [[ $CONTROLLER && "$CONTROLLER" != "exit" ]]
+  do
+    # Fixed an issue where multiple params were passed. Take last param only
+    CONTROLLER=$(echo $CONTROLLER | awk {'print $NF'})
+    curl -d "" -s $ROKU_IP:8060/keypress/$CONTROLLER
+    echo $CONTROLLER
+    read CONTROLLER
+  done
+  echo $CONTROLLER
+else
+  echo ":speak:Could not connect to your Roku."
+fi
+```
