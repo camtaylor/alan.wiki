@@ -43,3 +43,15 @@ Alan will speak the line when he encounters this command.
 
 Alan will start the listen() function to receive input from the user. 
 Your program should print this before you try and read from stdin if you want alan to get the users input.
+
+
+Here is an example of how to use :speak: and :listen: in bash from the roku plugin
+
+```
+echo "The roku ip is " $ROKU_IP
+echo ":speak: Successfully connected to your Roku"
+echo ":listen:"
+read CONTROLLER
+```
+
+
