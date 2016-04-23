@@ -55,6 +55,14 @@ read CONTROLLER
 ```
 In the first line, the roku ip address is printed to the console but is not spoken by alan becase the :speak: command is not present. The next line "Successfully connected... " is spoken by alan because :speak: is present in the command. The third line demonstrates the use of :listen: which tells alan it needs to provide input from the user. As seen existing programs can easily be used with alan as long as lines that you want alan to speak include the :speak: command.
 
+:release:
+
+Plugins that need to run in the background can use the :release: command. This will allow the plugin to be run in the background and will return the user to the main IO loop of alan. An example would be a plugin that runs in the background and checks an email account for new emails every five minutes. 
+
+:notify:
+
+Plugins that have pushed to the background using :release: can communicate messages back to the foreground using the :notify: command. This will tell alan to :speak: the string from the background. In the email plugin example mentioned above you would use :notify: to notify the user if they received a new email.
+
 ### keyphrase.list
 
 This file was mentioned earlier as it is one of the two files in the roku directory along with roku.sh which is the bash script. The first thing to make clear is that **your plugin does not have to have a keyphrase.list** this is very important. You only need a keyphrase.list if your plugin needs quick commands that are very simple. The commands should really be 3 words max.In the case of the roku, we want to say left and for the roku to move quickly to the left or right and we don't want to wait for the lag of the network. If you insert a keyphrase.list CMU pocketsphinx will be used instead of making a request to google's servers when alan is listening. CMU pocketsphinx is fast as it is run locally but it is not very accurate and cannot parse full sentences very well.
