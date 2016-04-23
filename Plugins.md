@@ -32,7 +32,7 @@ alan
 
 Your plugin program can communicate with alan through stdin and stdout. Simply use your language's methods of reading and writing to stdin and stdout and you are set. For example, in python that could be the "print" statement for stdout and the "raw_input()" statement for stdin. You can embed commands in your stdout/print statements to instruct alan to do something. 
 
-The following are the current commands used to interface with alan.
+#### Alan Commands
 
 
 :speak: 
