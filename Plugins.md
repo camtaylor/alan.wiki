@@ -8,6 +8,7 @@
 * C++
 * Java
 * AppleScript
+* Javascript (via Node.js)
 
 ***
 ### Plugin Philosophy
