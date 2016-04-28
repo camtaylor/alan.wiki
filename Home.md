@@ -183,7 +183,7 @@ Alan is calls the code from the os and communicates through piping so as stated 
 
 #relationships
 
-Not yet built. The purpose of this directory would be to manage relationships with users. My shopping list might be different with someone else's in my home and it is useful to have account management so that multiple users can use one alan.
+In the process of being built. Alan can recognize faces using facial recognition and will eventually use those faces to allow multiple people to use one alan. For example my shopping list might be different from my girlfriend's so we don't want alan to mix those up. Relationship information will be stored in a separate database than memories. This is done so users can easily share the memories.sqlite database files with each other and not supply personal information. You may want to swap a memories database that has been trained to do many tasks but keep your alan's data about you intact. 
 
 #senses
 
