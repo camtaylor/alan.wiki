@@ -181,10 +181,10 @@ puts ":speak:The current time is " + Time.now.strftime("%I:%M %p")
 Alan is calls the code from the os and communicates through piping so as stated before and shown in these examples plugins can be written in a variety of languages.
 
 
-#relationships
+# relationships
 
 In the process of being built. Alan can recognize faces using facial recognition and will eventually use those faces to allow multiple people to use one alan. For example my shopping list might be different from my girlfriend's so we don't want alan to mix those up. Relationship information will be stored in a separate database than memories. This is done so users can easily share the memories.sqlite database files with each other and not supply personal information. You may want to swap a memories database that has been trained to do many tasks but keep your alan's data about you intact. 
 
-#senses
+# senses
 
 Connection with the outside world. Speech_Recognition module if used for the ears and the eyes will be implemented eventually with opencv. The goal is to tie senses in to relationships so some kind of recognition can take place where alan recognizes users and can manage relationships automatically.
