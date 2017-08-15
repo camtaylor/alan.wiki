@@ -114,7 +114,7 @@ As seen, alan gets instructions and turns them into python code and passes them 
 
 Alan's short and long term memory are managed here. The various scripts here are for remembering and forgetting things. Alan's long term memory is stored in a sqlite database called memories.sqlite . Short term memory is stored in system memory and is not persistent to disk.
 
-#plugins
+# plugins
 
 Plugins are third party applications that can be started and managed by alan. Plugins can be written in a number of programming languages and communicate with alan through stdin and stdout. Through stdout the plugin program can tell alan to speak input by adding ":speak:" to the output or get input from alan by added ":listen:" to the output. More commands will be added as alan is developed. 
 
